@@ -90,5 +90,20 @@
       "queueTimeout": 3000,
       "stmtCacheSize": 30
     }
+  },
+  "tiberoDB": {
+    "type": "tibero",
+    "user": "sys",
+    "password": "tibero",
+    "server": "localhost",
+    "port": 8629,
+    "serviceName": "tibero",
+    "options": {
+      "poolMin": 0,
+      "poolMax": 4,
+      "poolIncrement": 1,
+      "queueTimeout": 3000,
+      "stmtCacheSize": 30
+    }
   }
 }
