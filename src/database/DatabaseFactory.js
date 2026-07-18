@@ -3,6 +3,7 @@ const MySQLAdapter = require('./MySQLAdapter');
 const PostgreSQLAdapter = require('./PostgreSQLAdapter');
 const SQLiteAdapter = require('./SQLiteAdapter');
 const OracleAdapter = require('./OracleAdapter');
+const TiberoAdapter = require('./TiberoAdapter');
 const { getMessages } = require('../utils/messages');
 
 /**
@@ -11,7 +12,7 @@ const { getMessages } = require('../utils/messages');
 class DatabaseFactory {
   /**
    * 데이터베이스 연결 어댑터 생성
-   * @param {string} dbType - 데이터베이스 타입 (mssql, mysql, mariadb, postgresql, sqlite)
+   * @param {string} dbType - 데이터베이스 타입 (mssql, mysql, mariadb, postgresql, sqlite, oracle, tibero)
    * @param {Object} config - 데이터베이스 연결 설정
    * @param {string} language - 언어 설정 (en/kr)
    * @returns {Object} 데이터베이스 어댑터 인스턴스
@@ -43,6 +44,11 @@ class DatabaseFactory {
       case 'oci':
         return new OracleAdapter(config, language);
       
+      case 'tibero':
+      case 'tibero6':
+      case 'tibero7':
+        return new TiberoAdapter(config, language);
+      
       default:
         throw new Error(`${msg.unsupportedDbType} ${dbType}`);
     }
@@ -59,7 +65,8 @@ class DatabaseFactory {
       { type: 'mariadb', name: 'MariaDB', defaultPort: 3306 },
       { type: 'postgresql', name: 'PostgreSQL', defaultPort: 5432 },
       { type: 'sqlite', name: 'SQLite', defaultPort: null },
-      { type: 'oracle', name: 'Oracle Database', defaultPort: 1521 }
+      { type: 'oracle', name: 'Oracle Database', defaultPort: 1521 },
+      { type: 'tibero', name: 'Tibero Database', defaultPort: 8629 }
     ];
   }
 
@@ -89,6 +96,32 @@ class DatabaseFactory {
       if (!config.database && !config.server) {
         throw new Error(`${msg.requiredConfigMissing} database or server (file path)`);
       }
+      return true;
+    }
+    
+    // Oracle/Tibero는 serviceName/sid/connectString 중 하나만 있으면 database 대체 가능
+    if (normalizedType === 'oracle' || normalizedType === 'oracledb' || normalizedType === 'oci' ||
+        normalizedType === 'tibero' || normalizedType === 'tibero6' || normalizedType === 'tibero7') {
+      const hasService = config.serviceName || config.sid || config.connectString;
+      const requiredFields = ['server', 'user', 'password'];
+      const missingFields = requiredFields.filter(field => !config[field]);
+      
+      if (missingFields.length > 0) {
+        throw new Error(`${msg.requiredConfigMissing} ${missingFields.join(', ')}`);
+      }
+      
+      if (!config.database && !hasService) {
+        throw new Error(`${msg.requiredConfigMissing} database, serviceName, sid, or connectString`);
+      }
+      
+      // Port number validation (optional, use default if not provided)
+      if (config.port) {
+        const port = parseInt(config.port, 10);
+        if (isNaN(port) || port < 1 || port > 65535) {
+          throw new Error(msg.portInvalid);
+        }
+      }
+      
       return true;
     }
     
