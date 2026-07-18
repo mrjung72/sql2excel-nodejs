@@ -10,7 +10,7 @@
     "validate": "node src/excel-cli.js validate",
     "list-dbs": "node src/excel-cli.js list-dbs",
     "help": "node src/excel-cli.js help",
-    "build": "node -e \"const pkg = require('./package.json'); const { execSync } = require('child_process'); execSync(`npx @yao-pkg/pkg app.js --public --compress GZip --target node18-win-x64 --output dist/sql2excel-v${pkg.version}.exe`, { stdio: 'inherit' });\"",
+    "build": "node -e \"const pkg = require('./package.json'); const { execSync } = require('child_process'); execSync(`pkg app.js --public --compress GZip --target node18-win-x64 --output dist/sql2excel-v${pkg.version}.exe`, { stdio: 'inherit' });\"",
     "release": "node create-release.js"
   },
   "bin": {
@@ -51,6 +51,6 @@
     "yargs": "^17.7.2"
   },
   "devDependencies": {
-    "@yao-pkg/pkg": "^6.13.1"
+    "pkg": "^5.8.1"
   }
 }
