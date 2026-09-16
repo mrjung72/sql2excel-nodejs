@@ -1,6 +1,6 @@
 {
   "name": "sql2excel",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "SQL 쿼리 결과를 엑셀 파일로 저장하는 도구 (시트별 쿼리, 변수, XML/JSON 지원)",
   "main": "app.js",
   "scripts": {
@@ -43,14 +43,17 @@
     "better-sqlite3": "^11.10.0",
     "exceljs": "^4.3.0",
     "json5": "^2.2.3",
-    "mssql": "^10.0.0",
-    "mysql2": "^3.4.0",
+    "mssql": "^11.0.1",
+    "mysql2": "^3.24.4",
     "pg": "^8.16.3",
     "oracledb": "^6.6.0",
     "xml2js": "^0.6.2",
     "yargs": "^17.7.2"
   },
   "devDependencies": {
-    "pkg": "^5.8.1"
+    "@yao-pkg/pkg": "^5.11.5"
+  },
+  "overrides": {
+    "uuid": "^11.1.1"
   }
 }
