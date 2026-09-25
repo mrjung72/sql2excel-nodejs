@@ -14,8 +14,8 @@ console.log(`현재 버전: ${version}`);
 console.log();
 
 // 배포 디렉토리 설정
-const releaseDir = `release/sql2excel-v${version}-win-x64`;
-const zipName = `sql2excel-v${version}-win-x64.zip`;
+const releaseDir = `release/sql2excel-nodejs-v${version}-win-x64`;
+const zipName = `sql2excel-nodejs-v${version}-win-x64.zip`;
 
 console.log(`배포 디렉토리: ${releaseDir}`);
 console.log(`압축 파일명: ${zipName}`);
@@ -55,7 +55,7 @@ console.log('===================================================================
 
 const filesToCopy = [
     // 실행 파일
-    { src: `dist/sql2excel-v${version}.exe`, dest: `${releaseDir}/sql2excel-v${version}.exe` },
+    { src: `dist/sql2excel-nodejs-v${version}.exe`, dest: `${releaseDir}/sql2excel-nodejs-v${version}.exe` },
     
     // 설정 파일
     { src: 'config/dbinfo.json', dest: `${releaseDir}/config/dbinfo.json` },
@@ -87,7 +87,7 @@ console.log('- 배치 실행 파일 생성...');
 const runBatContent = `@echo off
 set LANGUAGE=en
 
-sql2excel-v${version}.exe
+sql2excel-nodejs-v${version}.exe
 
 pause
 `;
@@ -99,7 +99,7 @@ console.log(`  ✅ run.bat 생성 완료 (English)`);
 const runBatKrContent = `@echo off
 set LANGUAGE=kr
 
-sql2excel-v${version}.exe
+sql2excel-nodejs-v${version}.exe
 
 pause
 `;
@@ -140,7 +140,7 @@ const deployInfo = `SQL2Excel v${version} Release Package
 Build Date: ${new Date().toLocaleString('en-US')}
 
 Included Files:
-- sql2excel-v${version}.exe (Main executable file)
+- sql2excel-nodejs-v${version}.exe (Main executable file)
 - run.bat (Launcher script - English)
 - 실행하기.bat (Launcher script - Korean)
 - config/ (Database configuration)

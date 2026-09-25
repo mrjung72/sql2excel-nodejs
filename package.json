@@ -1,6 +1,6 @@
 {
   "name": "sql2excel",
-  "version": "2.2.1",
+  "version": "2.2.2",
   "description": "SQL 쿼리 결과를 엑셀 파일로 저장하는 도구 (시트별 쿼리, 변수, XML/JSON 지원)",
   "main": "app.js",
   "scripts": {
@@ -10,7 +10,7 @@
     "validate": "node src/excel-cli.js validate",
     "list-dbs": "node src/excel-cli.js list-dbs",
     "help": "node src/excel-cli.js help",
-    "build": "node -e \"const pkg = require('./package.json'); const { execSync } = require('child_process'); execSync(`pkg app.js --public --compress GZip --target node18-win-x64 --output dist/sql2excel-v${pkg.version}.exe`, { stdio: 'inherit' });\"",
+    "build": "node -e \"const pkg = require('./package.json'); const { execSync } = require('child_process'); execSync(`pkg app.js --public --compress GZip --target node18-win-x64 --output dist/sql2excel-nodejs-v${pkg.version}.exe`, { stdio: 'inherit' });\"",
     "release": "node create-release.js"
   },
   "bin": {
